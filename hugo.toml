@@ -4,7 +4,7 @@
 
 baseURL = "https://example.github.io/"   # 发布后改成你的网址
 locale = "zh-CN"
-title = "The Zucchini Sleuth"
+title = "西葫芦侦探社"
 hasCJKLanguage = true                   # 让中文字数/摘要计算更准确
 
 [pagination]
