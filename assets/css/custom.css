@@ -17,7 +17,7 @@
 */
 
 /* 例 3：把书桌换成你自己的背景图（先把图片放进 static/images/）
-html { background: url("/images/desk.jpg") center / cover fixed; }
+html { background: url("../images/desk.jpg") center / cover fixed; }
 */
 
 /* 例 4：去掉文章里照片的“老照片”泛黄滤镜

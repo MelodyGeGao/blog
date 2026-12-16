@@ -1,0 +1,32 @@
+{{- /*
+  文章里每张 Markdown 图片 ![说明](地址 "图注") 都会经过这里：
+  1. 图片和文章放在同一个文件夹里：直接写文件名，太大的照片会自动缩小。
+  2. 图片放在 static/images/ 里：写 /images/文件名，会自动补上网址前缀。
+  3. 网络图片：直接写完整网址。
+  写了 "图注" 就会在照片下方显示一行说明文字。
+*/ -}}
+{{- $src := .Destination -}}
+{{- $u := urls.Parse $src -}}
+{{- $w := 0 -}}{{- $h := 0 -}}
+{{- if not $u.IsAbs -}}
+  {{- with .Page.Resources.Get $u.Path -}}
+    {{- $img := . -}}
+    {{- if in (slice "jpeg" "png" "gif" "webp") .MediaType.SubType -}}
+      {{- if and (ne .MediaType.SubType "gif") (gt .Width 1400) -}}
+        {{- $img = .Resize "1400x" -}}
+      {{- end -}}
+      {{- $w = $img.Width -}}{{- $h = $img.Height -}}
+    {{- end -}}
+    {{- $src = $img.RelPermalink -}}
+  {{- else -}}
+    {{- if strings.HasPrefix $u.Path "/" -}}
+      {{- $src = strings.TrimPrefix "/" $src | relURL -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $img := printf `<img src="%s" alt="%s" loading="lazy"%s>` ($src | htmlEscape) (.PlainText | htmlEscape) (cond (gt $w 0) (printf ` width="%d" height="%d"` $w $h) "") | safeHTML -}}
+{{- if and .IsBlock .Title -}}
+<figure>{{ $img }}<figcaption>{{ .Title }}</figcaption></figure>
+{{- else -}}
+{{ $img }}
+{{- end -}}

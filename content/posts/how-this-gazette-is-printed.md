@@ -27,6 +27,16 @@ status: closed              # 盖章：closed / open / cold / solved
 case: 42                    # 可选：手动指定案卷编号
 ```
 
+## 插入图片
+
+把文章做成一个文件夹，图片和 `index.md` 放在一起，然后在文章里写：
+
+```markdown
+![图片描述](photo.jpg "照片下方的图注")
+```
+
+《西葫芦失踪案》里的证物照片就是这样放进去的。
+
 ---
 
 装扮方法请看仓库里的 `README.md`。

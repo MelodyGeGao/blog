@@ -21,6 +21,37 @@ case: 42                    # 手动指定案卷编号（不写就按发布顺�
 
 `<!--more-->` 上面的内容会作为首页和列表里的摘要。
 
+## 插入图片
+
+**推荐做法：图片和文章放在同一个文件夹里。** 文章不再是单独一个 `.md` 文件，而是一个文件夹：
+
+```
+content/posts/
+└── case-of-the-missing-zucchini/
+    ├── index.md        ← 文章（文件名必须叫 index.md）
+    └── evidence.jpg    ← 这篇文章用到的图片
+```
+
+用命令新建这种文章：`hugo new content posts/文章名/index.md`。
+
+在文章里直接写文件名：
+
+```markdown
+![图片描述](evidence.jpg)
+![图片描述](evidence.jpg "证物 A：照片下方显示的图注")
+```
+
+- 第一种是普通插图。
+- 第二种在引号里写了图注，会在照片下方显示一行说明。
+- 手机拍的大照片会在发布时自动缩小到 1400 像素宽，不用自己压缩。
+- 插图默认带“老照片”效果（白边、泛黄、微斜）。不喜欢的话，看 `custom.css` 里的例 4。
+
+**其他写法：**
+- 多篇文章共用的图片：放进 `static/images/`，文章里写 `![描述](/images/文件名.jpg)`。
+- 网上的图片：直接写完整网址 `![描述](https://...)`。
+
+**在 GitHub 网页上传图片：** 打开文章所在的文件夹，点 **Add file → Upload files**，把图片拖进去，提交即可。
+
 ## 装扮指南：想改什么，去哪里改
 
 | 想改的东西 | 去哪里 |
@@ -37,7 +68,8 @@ case: 42                    # 手动指定案卷编号（不写就按发布顺�
 | 列表里的卡片 | `layouts/_partials/case-card.html` |
 | 印章文字 | `layouts/_partials/stamp-text.html` |
 | 网站小图标 | `static/images/favicon.svg` |
-| 图片、背景图 | 放进 `static/images/`，用 `/images/文件名` 引用 |
+| 文章插图 | 见下面“插入图片” |
+| 背景图等装饰图片 | 放进 `static/images/`，CSS 里写 `url("../images/文件名")` |
 
 改坏了也不怕：`git checkout 文件名` 就能恢复。
 

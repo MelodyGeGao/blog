@@ -50,6 +50,9 @@ hasCJKLanguage = true                   # 让中文字数/摘要计算更准确
 [markup.goldmark.renderer]
   unsafe = true   # 允许在文章里直接写 HTML（方便装扮）
 
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false   # 单独一行的图片不包在段落里，才能加图注
+
 [markup.highlight]
   style = "monokailight"
   noClasses = true
