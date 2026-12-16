@@ -2,7 +2,7 @@
 #  博客的总配置。日常装扮，改这里就够了。
 # ================================================================
 
-baseURL = "https://example.github.io/"   # 发布后改成你的网址
+baseURL = "https://melodygegao.github.io/blog/"   # 网站网址（换域名时改这里）
 locale = "zh-CN"
 title = "西葫芦侦探社"
 hasCJKLanguage = true                   # 让中文字数/摘要计算更准确

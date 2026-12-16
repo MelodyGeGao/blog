@@ -5,7 +5,7 @@
     <span>Est. {{ site.Params.established }}</span>
   </div>
 
-  <a class="masthead-title" href="{{ "/" | relURL }}">
+  <a class="masthead-title" href="{{ site.Home.RelPermalink }}">
     {{ partial "magnifier.html" (dict "class" "lens lens-left") }}
     <span>{{ site.Title }}</span>
     {{ partial "magnifier.html" (dict "class" "lens lens-right") }}
