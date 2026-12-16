@@ -1,0 +1,55 @@
+# ================================================================
+#  博客的总配置。日常装扮，改这里就够了。
+# ================================================================
+
+baseURL = "https://example.github.io/"   # 发布后改成你的网址
+locale = "zh-CN"
+title = "The Zucchini Sleuth"
+hasCJKLanguage = true                   # 让中文字数/摘要计算更准确
+
+[pagination]
+  pagerSize = 8
+
+[params]
+  # 报头上方的小字、副标题
+  tagline   = "A Gazette of Small Mysteries · 小事件侦查记录"
+  # 报头下面那条细栏的左右两端
+  edition   = "Vol. I"
+  price     = "Price: One Penny"
+  # 作者署名（显示为“侦探”）
+  author    = "The Sleuth"
+  # 页脚的一句话
+  motto     = "When you have eliminated the impossible, whatever remains is a blog post."
+  # 创刊年份
+  established = 2026
+  # 默认是否显示“夜间煤气灯”模式按钮
+  nightToggle = true
+
+# 顶部菜单：想加一项就复制一段
+[menus]
+  [[menus.main]]
+    name = "首页 Front Page"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "案卷 Case Files"
+    pageRef = "/posts"
+    weight = 20
+  [[menus.main]]
+    name = "线索 Clues"
+    pageRef = "/tags"
+    weight = 30
+  [[menus.main]]
+    name = "关于 About"
+    pageRef = "/about"
+    weight = 40
+
+[taxonomies]
+  tag = "tags"
+
+[markup.goldmark.renderer]
+  unsafe = true   # 允许在文章里直接写 HTML（方便装扮）
+
+[markup.highlight]
+  style = "monokailight"
+  noClasses = true

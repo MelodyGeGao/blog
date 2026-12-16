@@ -1,0 +1,3 @@
+{{- /* 文章开头写 status: closed / open / cold，就会盖上对应印章 */ -}}
+{{- $map := dict "closed" "Case Closed" "open" "Under Investigation" "cold" "Cold Case" "solved" "Solved" -}}
+{{- index $map . | default . -}}

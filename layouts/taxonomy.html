@@ -1,0 +1,12 @@
+{{ define "main" }}
+<h1 class="page-title">The Evidence Board · 线索板</h1>
+<div class="evidence-board">
+  {{ range .Data.Terms.Alphabetical }}
+    <a class="pinned-note" href="{{ .Page.RelPermalink }}">
+      <span class="pin"></span>
+      {{ .Page.Title }}
+      <small>{{ .Count }} case{{ if ne .Count 1 }}s{{ end }}</small>
+    </a>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,29 @@
+<header class="masthead">
+  <div class="masthead-top">
+    <span>{{ site.Params.edition }}</span>
+    <span class="ornament">§</span>
+    <span>Est. {{ site.Params.established }}</span>
+  </div>
+
+  <a class="masthead-title" href="{{ "/" | relURL }}">
+    {{ partial "magnifier.html" (dict "class" "lens lens-left") }}
+    <span>{{ site.Title }}</span>
+    {{ partial "magnifier.html" (dict "class" "lens lens-right") }}
+  </a>
+  <p class="masthead-tagline">{{ site.Params.tagline }}</p>
+
+  <div class="masthead-rule">
+    <span>London &amp; Elsewhere</span>
+    <span>{{ now.Format "Monday, 2 January 2006" }}</span>
+    <span>{{ site.Params.price }}</span>
+  </div>
+
+  <nav class="mainnav">
+    {{ range site.Menus.main }}
+      <a href="{{ .URL }}" {{ if $.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{ end }}
+    {{ if site.Params.nightToggle }}
+      <button class="night-toggle" type="button" onclick="var n=document.documentElement.classList.toggle('night');localStorage.setItem('gaslight',n?'night':'day');" title="点亮 / 熄灭煤气灯">☾</button>
+    {{ end }}
+  </nav>
+</header>

@@ -1,0 +1,9 @@
+<footer class="colophon">
+  <div class="fleuron">⁂</div>
+  <p class="motto">“{{ site.Params.motto }}”</p>
+  <p class="small">
+    © {{ site.Params.established }}{{ if ne (now.Year) site.Params.established }}–{{ now.Year }}{{ end }} {{ site.Title }}
+    · Printed with <a href="https://gohugo.io">Hugo</a>
+    · <a href="{{ "index.xml" | relURL }}">RSS</a>
+  </p>
+</footer>

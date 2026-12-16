@@ -1,0 +1,10 @@
+{{- /* 按发布顺序给每篇文章编号：Case No. 001、002……
+       也可以在文章开头写 case: 42 来指定编号 */ -}}
+{{- $n := .Params.case -}}
+{{- if not $n -}}
+  {{- $all := where site.RegularPages "Section" "posts" -}}
+  {{- range $i, $p := $all.ByDate -}}
+    {{- if eq $p $ -}}{{- $n = add $i 1 -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+Case No. {{ printf "%03d" (int $n) }}

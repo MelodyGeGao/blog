@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ with index $posts 0 }}
+  <section class="lead-story">
+    <p class="kicker">— Latest Intelligence · 最新案情 —</p>
+    <h1><a href="{{ .RelPermalink }}">{{ .Title }}</a></h1>
+    <div class="byline">
+      {{ partial "case-number.html" . }} · {{ .Date.Format "2 January 2006" }} · Filed by {{ site.Params.author }}
+    </div>
+    <div class="lead-summary dropcap">{{ .Summary }}</div>
+    <a class="read-more" href="{{ .RelPermalink }}">Continue reading on page two →</a>
+    {{ with .Params.status }}<span class="stamp stamp-{{ . | urlize }}">{{ partial "stamp-text.html" . }}</span>{{ end }}
+  </section>
+{{ end }}
+
+{{ if gt (len $posts) 1 }}
+  <h2 class="section-head"><span>Further Cases · 更多案卷</span></h2>
+  <div class="case-grid">
+    {{ range first 6 (after 1 $posts) }}
+      {{ partial "case-card.html" . }}
+    {{ end }}
+  </div>
+  {{ if gt (len $posts) 7 }}
+    <p class="center"><a class="button" href="{{ "posts/" | relURL }}">Open the full archive · 查看全部案卷</a></p>
+  {{ end }}
+{{ end }}
+{{ end }}
